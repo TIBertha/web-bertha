@@ -43,12 +43,10 @@ export default function Footer({ url, country = "pe", lang = 'lang' }) {
 
     const frameText = {
         es: {
-            fpLabel1:'Diseñado con ',
-            fpLabel2:' por ',
+            fpLabel1:'Desarrolado por ',
         },
         en: {
-            fpLabel1:'This website was made with ',
-            fpLabel2:' by ',
+            fpLabel1:'Developed by ',
         },
     };
 
@@ -243,9 +241,7 @@ export default function Footer({ url, country = "pe", lang = 'lang' }) {
                         </div>
                     </div>
 
-                    {/*
-                        <FPWDModal lang={lang} labelText={text} />
-                    */}
+                    <FPWDModal lang={lang} labelText={text} />
                 </div>
             </section>
 
