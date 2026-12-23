@@ -87,7 +87,7 @@ export default function SeleccionConfirmar({url, country, lang = 'es'}) {
                 <div className="confirmar-requerimiento-form-content">
                     <div>
                         <h5 className="confirmar-requerimiento-hello mt-4">{nombreUsuario}</h5>
-                        <p className="mb-5">{confirmSelecText[lang].subtitle}</p>
+                        <p className="mb-3">{confirmSelecText[lang].subtitle}</p>
 
                         {cart.map((data, key) =>
                             <div key={key} className="row mx-0 mb-4">
@@ -105,24 +105,24 @@ export default function SeleccionConfirmar({url, country, lang = 'es'}) {
                             </div>
                         )}
 
-                        <p className="mb-3 mt-5">{confirmSelecText[lang].continue}</p>
+                        <p className="my-3">{confirmSelecText[lang].continue}</p>
 
 
                         <hr className="divider-pink" />
 
                         <div className="row mb-4">
-                            <div className="col-12 col-md-4">
+                            <div className="col-12 col-md-4 order-3 order-lg-1">
                                 <button className="btn btn-outline-pink full-size mb-3" type="button" onClick={ () => deleteCart() } disabled={!!isLoading}>
                                     {confirmSelecText[lang].descartarButton}
                                 </button>
                             </div>
-                            <div className="col-12 col-md-4">
+                            <div className="col-12 col-md-4 order-2 order-lg-2">
                                 <button className="btn btn-outline-pink full-size mb-3" type="button" onClick={ () => modificarCart() } disabled={!!isLoading}>
                                     {confirmSelecText[lang].modificarButton}
                                 </button>
                             </div>
-                            <div className="col-12 col-md-4">
-                                <button className="btn bertha-green-button full-size" type="button" onClick={ () => continuar() } disabled={!!isLoading}>
+                            <div className="col-12 col-md-4 order-1 order-lg-3">
+                                <button className="btn bertha-purple-button full-size mb-3" type="button" onClick={ () => continuar() } disabled={!!isLoading}>
                                     { isLoading && <i className="fas fa-sync fa-spin me-2"></i>}
                                     {confirmSelecText[lang].continuarButton}
                                 </button>

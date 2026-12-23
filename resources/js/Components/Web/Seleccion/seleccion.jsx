@@ -16,7 +16,7 @@ import FichaRestringidaTrabajadorIndex from "../FichaTrabajador/FichaRestringida
 import ModalIniciarSesion from "./Modal/modalIniciarSesion.jsx";
 import ModalComoFunciona from "./Modal/modalComoFunciona.jsx";
 import ModalSueldos from "./Modal/modalSueldos.jsx";
-
+import { Modal } from "react-bootstrap";
 
 const setParametrosURL = (parametros) => {
 
@@ -310,16 +310,32 @@ export default function Seleccion({url, country, lang = 'es'}) {
 
                 <div className="row">
 
-                    <Drawer
-                        width="100vw"
-                        placement="right"
-                        open={isVisibleDrawer}
-                        onClose={closeDrawer}
-                        handler={null}
-                        level={null}
+                    <Modal
+                        show={isVisibleDrawer}
+                        onHide={closeDrawer}
+                        dialogClassName="ficha-postulante-modal"
+                        centered
+                        scrollable
+                        fullscreen="md-down"
+                        aria-label={lang === "en" ? "Applicant profile" : "Ficha de la postulante"}
                     >
-                        {Boolean(tokenTrabajador) && <FichaRestringidaTrabajadorIndex country={countryData.code} url={url} usuario={usuarioTrabajador} token={tokenTrabajador} isSeleccion={true} closeDrawer={closeDrawer} addCart={addCart} removeCart={removeCart} cart={cart} lang={lang}/>}
-                    </Drawer>
+                        <Modal.Body className="p-0">
+                            {Boolean(tokenTrabajador) && (
+                                <FichaRestringidaTrabajadorIndex
+                                    country={countryData.code}
+                                    url={url}
+                                    usuario={usuarioTrabajador}
+                                    token={tokenTrabajador}
+                                    isSeleccion
+                                    closeDrawer={closeDrawer}
+                                    addCart={addCart}
+                                    removeCart={removeCart}
+                                    cart={cart}
+                                    lang={lang}
+                                />
+                            )}
+                        </Modal.Body>
+                    </Modal>
 
                     <ModalIniciarSesion url={url} showModal={showModalRegistro} setShowModal={setShowModalRegistro} country={country} lang={lang}/>
 
@@ -329,14 +345,14 @@ export default function Seleccion({url, country, lang = 'es'}) {
                         <Filtros filtrosSelected={filtrosSelected} add={addFilter} remove={removeFilter} actividades={actividades} modalidades={modalidades} lang={lang}/>
                     </div>
 
-                    <div className="col-12 col-md-10">
+                    <div className="col-12 col-md-10 px-0 px-lg-2">
 
                         <ModalMenu filtrosSelected={filtrosSelected} addFilter={addFilter} removeFilter={removeFilter} actividades={actividades} modalidades={modalidades} lang={lang}/>
 
                         <div className="row mx-0">
 
                             <div className="col-12">
-                                <Totales total={trabajadores.total} cart={cart} finalizar={finalizar} country={country} lang={lang}/>
+                                <Totales total={trabajadores.total} cart={cart} finalizar={finalizar} country={country} lang={lang} display={display}/>
                             </div>
 
                             {cart.length > 0 &&
@@ -347,7 +363,10 @@ export default function Seleccion({url, country, lang = 'es'}) {
 
                                     {display === 'mobile' &&
                                         <div className="col-12 mt-3 btn-finalizar-seleccion-mobile">
-                                            <button className="btn bertha-green-button btn-full-width btn-sm font-weight-bold btn-finalizar-seleccion" onClick={ () => finalizar() } >{textContinue[lang]}</button>
+                                            <button className="btn btn-full-width btn-sm font-weight-bold btn-finalizar-seleccion__pink" onClick={ () => finalizar() } >
+                                                {textContinue[lang]}
+                                                <i className="fa-solid fa-arrow-right ms-2"></i>
+                                            </button>
                                         </div>
                                     }
 
@@ -355,7 +374,7 @@ export default function Seleccion({url, country, lang = 'es'}) {
                                         <hr/>
                                     </div>
 
-                                    <div className={'col-12 my-2 info-hover-seleccion text-gray-2 text-center'}>
+                                    <div className={'col-12 my-2 info-hover-seleccion text-center'}>
                                         {textCartInfo[lang]}
                                     </div>
 

@@ -36,15 +36,15 @@ export function getDisponibilidad(disponibilidad, lang = 'es') {
     if (disponibilidad === 'A') {
         result.text = dict.alta.text;
         result.tooltip = dict.alta.tooltip;
-        result.class = 'pt-3 badge-seleccion-disponibilidad badge-alta';
+        result.class = 'badge-seleccion-disponibilidad badge-alta';
     } else if (disponibilidad === 'M') {
         result.text = dict.media.text;
         result.tooltip = dict.media.tooltip;
-        result.class = 'pt-3 badge-seleccion-disponibilidad badge-media';
+        result.class = 'badge-seleccion-disponibilidad badge-media';
     } else if (disponibilidad === 'B') {
         result.text = dict.baja.text;
         result.tooltip = dict.baja.tooltip;
-        result.class = 'pt-3 badge-seleccion-disponibilidad badge-baja';
+        result.class = 'badge-seleccion-disponibilidad badge-baja';
     }
 
     return result;

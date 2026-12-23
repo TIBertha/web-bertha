@@ -1,3 +1,4 @@
+import { checkInCart } from "../../../Functions/Seleccion.jsx";
 import React, { useState, useEffect, useCallback } from "react";
 import {showAlert} from "../../../Helpers/alerts.jsx";
 
@@ -145,6 +146,60 @@ export default function FichaRestringidaTrabajadorIndex({ url, token, isSeleccio
         en: "You will access the data once you have coordinated with the agency"
     };
 
+    const informacionProps = {
+        country,
+        dataseleccion,
+        openModalVideo,
+        privado: false,
+        url,
+        retrato,
+        nombreTrabajador,
+        video,
+        videoAmazon,
+        actividad,
+        modalidad,
+        informacionBasica,
+        identificacion,
+        defaultMessageTelefono: defaultMessage[lang],
+        defaultMessageWhatsapp: defaultMessage[lang],
+        iconTelefono,
+        iconWhatsapp,
+        iconDocumentoIdentidad,
+        isSeleccion,
+        cart,
+        addCart,
+        removeCart,
+        closeDrawer,
+        sueldopromedio,
+        disponibilidad,
+        lang,
+    };
+
+    const domicilioProps = {
+        country,
+        dataseleccion,
+        privado: false,
+        url,
+        redesContacto,
+        contactosEmergencia,
+        domicilio,
+        salud,
+        legal,
+        iconFile,
+        idioma,
+        lang,
+    };
+
+    const mostrarEntrevistaMovil = isSeleccion && dataseleccion?.id != null;
+    const estaSeleccionada = mostrarEntrevistaMovil && checkInCart(cart, dataseleccion.id);
+    const primerNombre = nombreTrabajador?.trim().split(/\s+/)[0] ?? "";
+    const nombreCorto = primerNombre.charAt(0).toLocaleUpperCase()
+        + primerNombre.slice(1).toLocaleLowerCase();
+    const accionEntrevista = lang === "en" ? "Interview" : "Entrevistar";
+    const textoEntrevistaMovil = estaSeleccionada
+        ? (lang === "en" ? "Remove" : "Quitar")
+        : [accionEntrevista, nombreCorto].filter(Boolean).join(lang === "en" ? " " : " a ");
+
     return (
         <section className="perfil-trabajador">
 
@@ -163,57 +218,21 @@ export default function FichaRestringidaTrabajadorIndex({ url, token, isSeleccio
                 lang={lang}
             />
 
-            <div className="row px-3 px-md-5 my-0 justify-content-center mx-0 curriculum-area pb-5">
-
-                <div className="col-12 col-lg-4 ret-a my-0 px-0 px-md-3">
-                    <ColumnaInformacionBasica
-                        country={country}
-                        dataseleccion={dataseleccion}
-                        openModalVideo={openModalVideo}
-                        privado={false}
-                        url={url}
-                        retrato={retrato}
-                        nombreTrabajador={nombreTrabajador}
-                        video={video}
-                        videoAmazon={videoAmazon}
-                        actividad={actividad}
-                        modalidad={modalidad}
-                        informacionBasica={informacionBasica}
-                        identificacion={identificacion}
-                        defaultMessageTelefono={defaultMessage[lang]}
-                        defaultMessageWhatsapp={defaultMessage[lang]}
-                        iconTelefono={iconTelefono}
-                        iconWhatsapp={iconWhatsapp}
-                        iconDocumentoIdentidad={iconDocumentoIdentidad}
-                        isSeleccion={isSeleccion}
-                        cart={cart}
-                        addCart={addCart}
-                        removeCart={removeCart}
-                        closeDrawer={closeDrawer}
-                        sueldopromedio={sueldopromedio}
-                        disponibilidad={disponibilidad}
-                        lang={lang}
-                    />
+            <div className="row px-3 px-md-5 mx-0 curriculum-area ficha-cv pb-2">
+                <div className="col-12 col-lg-4 ficha-cv-columna">
+                    <ColumnaInformacionBasica {...informacionProps} seccion="perfil" />
+                    <ColumnaInformacionBasica {...informacionProps} seccion="personal" />
+                    <ColumnaDomicilioLegalSalud {...domicilioProps} seccion="contacto" />
+                    <ColumnaDomicilioLegalSalud {...domicilioProps} seccion="salud" />
+                    {Number(country) === 54 && (
+                        <ColumnaDomicilioLegalSalud {...domicilioProps} seccion="antecedentes" />
+                    )}
                 </div>
 
-                <div className="col-12 col-lg-4 ret-a my-0 pt-4 pt-lg-0 px-0 px-md-3">
-                    <ColumnaDomicilioLegalSalud
-                        country={country}
-                        dataseleccion={dataseleccion}
-                        privado={false}
-                        url={url}
-                        redesContacto={redesContacto}
-                        contactosEmergencia={contactosEmergencia}
-                        domicilio={domicilio}
-                        salud={salud}
-                        legal={legal}
-                        iconFile={iconFile}
-                        idioma={idioma}
-                        lang={lang}
-                    />
-                </div>
-
-                <div className="col-12 col-lg-4 ret-a my-0 pt-4 pt-lg-0 px-0 px-md-3">
+                <div className="col-12 col-lg-8 ficha-cv-columna">
+                    <ColumnaInformacionBasica {...informacionProps} seccion="laboral">
+                        <ColumnaDomicilioLegalSalud {...domicilioProps} seccion="laboral" />
+                    </ColumnaInformacionBasica>
 
                     {numExperiencia > 0 && (
                         <ColumnaExperienciaEstudios
@@ -232,7 +251,7 @@ export default function FichaRestringidaTrabajadorIndex({ url, token, isSeleccio
 
                     <ColumnaEstudios
                         dataseleccion={dataseleccion}
-                        margin={numExperiencia > 0 ? "mt-3" : "mt-0"}
+                        margin="mt-0"
                         privado={false}
                         url={url}
                         numEstudio={numEstudio}
@@ -249,6 +268,25 @@ export default function FichaRestringidaTrabajadorIndex({ url, token, isSeleccio
                 </div>
 
             </div>
+
+            {mostrarEntrevistaMovil && (
+                <button
+                    type="button"
+                    className="btn ficha-entrevista-flotante d-md-none"
+                    onClick={() => {
+                        if (estaSeleccionada) {
+                            removeCart(dataseleccion.id);
+                            return;
+                        }
+
+                        addCart(dataseleccion);
+                        closeDrawer();
+                    }}
+                >
+                    <i className="fa-regular fa-calendar" aria-hidden="true" />
+                    <span>{textoEntrevistaMovil}</span>
+                </button>
+            )}
         </section>
     );
 }

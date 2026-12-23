@@ -9,7 +9,7 @@ export default function ModalComoFunciona({url, showModal, setShowModal, closeMo
         en: "View domestic workers"
     };
     return (
-        <Modal className={'bertha-modal-aviso'} size="xl" scrollable={true} show={showModal} onHide={() => setShowModal(false)} centered={true} backdrop="static" keyboard={false}>
+        <Modal className={'bertha-modal-aviso'} size="xl" scrollable={true}  show={showModal} onHide={() => setShowModal(false)} centered={true} backdrop="static" keyboard={false}>
 
             <ModalHeader className="bertha-content-aviso" closeButton></ModalHeader>
 

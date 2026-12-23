@@ -53,8 +53,7 @@ export default function VerExperiencia({
                 experiencia.actividades && (
                     <section className="col-12 px-0 experiencia-estudio">
                         <div className="row mx-0">
-                            <div className="col-0 col-sm-2 mb-auto text-center ps-0 pe-2 px-sm-3"></div>
-                            <div className="col col-sm-8 my-auto px-sm-3">
+                            <div className="col-12 col-lg-7 my-auto px-sm-3">
                                 <p>
                                     {expText[lang].t1 + ' ' + experiencia.empleador + ' '}
                                     {verificacion && verificacion.length > 0 ? (
@@ -93,6 +92,9 @@ export default function VerExperiencia({
                                     <p hidden={show}>{expText[lang].t7 + ' ' + experiencia.duracion}</p>
 
                                 }
+
+                            </div>
+                            <div className="col-12 col-lg-5 mb-auto">
                                 {experiencia.docsVerificacion && (
                                     <div hidden={false}>
                                         <p>{expText[lang].t8}</p>
@@ -126,22 +128,6 @@ export default function VerExperiencia({
                                         </div>
                                     </div>
                                 )}
-                            </div>
-                            <div className="col-2 mb-auto">
-                                {/*experiencia.adjunto && (
-                                    <>
-                                        <Tooltips
-                                            text={parse(
-                                                '<img class="icon-documento-identidad" src="' +
-                                                    Recomendacion +
-                                                    '"/>',
-                                            )}
-                                            iconclass={iconFile}
-                                            estilo={"tooltip-perfil"}
-                                            placement={"bottom"}
-                                        />
-                                    </>
-                                )*/}
                             </div>
                         </div>
                     </section>

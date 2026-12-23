@@ -11,6 +11,64 @@
 
 }
 
+.totales-component{
+
+    align-items: center;
+
+    &__totalpostulantes{
+        color: $black_bertha !important;
+        .title{
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .subtitle{
+            font-size: 1rem;
+        }
+    }
+
+
+    .text-result{
+        .limit{
+            color: $black_bertha;
+        }
+    }
+}
+
+.btn-finalizar-seleccion{
+
+    &__purple{
+        font-size: 1.5rem;
+        padding: 0.25rem 1.5rem;
+        &, &:hover, &:focus, &:active{
+            background-color: $purple_bertha !important;
+            color: white !important;
+        }
+    }
+
+    &__pink{
+        font-size: 1.5rem;
+        padding: 0.25rem 1.5rem;
+        &, &:hover, &:focus, &:active{
+            background-color: $pink_bertha !important;
+            color: white !important;
+        }
+    }
+
+
+}
+
+.cart-component{
+    background-color: $light_purple_bertha;
+    padding: .5rem 1rem;
+    border-radius: 0.625rem;
+
+    .text-result{
+        color: $purple_bertha !important;
+        font-weight: bold !important;
+    }
+}
+
 .btn-finalizar-seleccion-mobile{
     display: none;
     @include media-breakpoint-down(md){ /*--Less than 768px---*/
@@ -41,8 +99,9 @@
     }
 
     @include media-breakpoint-down(md){ /*--Less than 768px---*/
-        .modal-dialog{
-            margin: 0;
+        .modal-dialog {
+            width: calc(100% - 2rem);
+            margin-inline: auto;
         }
     }
 }
@@ -140,13 +199,14 @@
 
 .seleccion-filter-option{
     cursor: pointer;
-    color: black !important;
+    color: $black_bertha !important;
     font-size: 0.9rem;
     margin: 0.25rem 0;
 }
 
 .info-hover-seleccion{
-    font-size: 12.5px;
+    font-size: 1rem;
+    color: $black_bertha;
 }
 
 .filtro-empty{
@@ -215,19 +275,21 @@
     }
 }
 
-.card-seleccion-foto-trabajador{
-    width: 70px;
-    height: 70px;
-}
+.card-seleccion{
+    &-foto-trabajador{
+        width: 70px;
+        height: 70px;
+    }
 
-.card-seleccion-nombre-trabajador{
-    font-weight: bold;
-    font-size: 0.9rem;
-}
+    &-nombre-trabajador{
+        font-weight: bold;
+        font-size: 0.9rem;
+    }
 
-.card-seleccion-text{
-    font-size: 0.9rem;
-    color: black;
+    &-text{
+        font-size: 0.9rem;
+        color: black;
+    }
 }
 
 .card-trabajador-selected{
@@ -244,7 +306,7 @@
     word-wrap: break-word;
     background-color: #fff;
     background-clip: border-box;
-    border: 1px solid rgba(0, 0, 0, .125);
+    border: 1px solid white;
     border-radius: .25rem;
     width: fit-content;
 }
@@ -339,10 +401,17 @@
         color: #212529;
 
         max-width: 530px;
-        border: 2px solid $pink_bertha;
+        border: 2px solid $pink_bertha !important;
+        border-radius: 0.625rem;
 
         padding: 0 1.5rem;
         margin: 4rem auto 2.5rem;
+
+        .confirmar-requerimiento-hello{
+            color: $purple_bertha;
+            font-weight: bold;
+            font-size: 1.7rem;
+        }
 
         @include media-breakpoint-down(md){ /*--Less than 768px---*/
             padding: 0 2rem;
@@ -354,10 +423,7 @@
             font-weight: 500;
         }
 
-        .confirmar-requerimiento-hello{
-            color: $pink_bertha;
-            font-weight: bold;
-        }
+
     }
 }
 

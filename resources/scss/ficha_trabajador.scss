@@ -1,28 +1,31 @@
-@include media-breakpoint-down(md){ /*--Less than 768px---*/
+.perfil-trabajador {
 
-}
-.perfil-trabajador{
+    --ficha-padding-superior: 5rem;
+    --cv-purple: #52128a;
+    --cv-ink: #241b2d;
+    --cv-line: #e9e1f0;
+    --cv-lavender: #f0e5fa;
 
     color: #212529 !important;
 
-    .pink-label{
+    .pink-label {
         position: fixed;
-        z-index: +1;
+        z-index: 1;
         width: 100%;
         background-color: $pink_bertha;
         color: white;
         font-weight: bold;
 
-        .retrato{
+        .retrato {
             width: 40px;
             height: 40px;
             padding: 1px;
             border-radius: 2rem;
             background-color: white;
-            border: 1px solid rgba(0,0,0,.2);
+            border: 1px solid rgba(0, 0, 0, 0.2);
         }
 
-        .white-button,.white-button:hover, .white-button:focus, .white-button:active{
+        .white-button, .white-button:is(:hover, :focus, :active) {
             font-size: 17.6px;
             color: white;
             font-weight: bold;
@@ -32,69 +35,64 @@
 
     }
 
-    .curriculum-area{
-        padding-top : 5rem !important;
+    .curriculum-area {
+        padding-top: var(--ficha-padding-superior) !important;
 
-        .map{
-            border: solid 1px rgba(0,0,0,.2);
+        .map {
+            border: solid 1px rgba(0, 0, 0, 0.2);
             border-radius: 0.625rem;
-            .check{
+            .check {
                 color:$green_bertha;
                 margin-left: 0.5rem;
             }
-            .icono, .iconos-contacto span{
+            .icono, .iconos-contacto span {
                 color: #6c757d;
                 font-size: 1.5rem;
             }
 
-            .icono-shield{
+            .icono-shield {
                 color: deepskyblue;
                 font-size: 1.18rem;
             }
-            .icono:hover, .icono:focus, .icono:active{
+            .icono:is(:hover, :focus, :active) {
                 cursor: pointer;
             }
-            .icono-deplegable{
-            }
-            hr{
+            hr {
                 margin: 0;
                 border-width: 1px;
-                border-color: rgba(0,0,0,.2);
+                border-color: rgba(0, 0, 0, 0.2);
             }
-            .retrato{
+            .retrato {
                 width: 175px;
                 height: 175px;
                 border-radius: 20rem;
-                border: solid 1px rgba(0,0,0,.2);
+                border: solid 1px rgba(0, 0, 0, 0.2);
                 padding: 0.25rem;
                 background-color: #f8fafc;
             }
-            .button, .button:hover, .button:focus, .button:active{
+            .button, .button:is(:hover, :focus, :active) {
                 font-size: 16px;
                 color: white;
                 background-color: $pink_bertha;
                 box-shadow: unset !important;
                 text-decoration: none;
             }
-            .nombre-trabajador{
+            .nombre-trabajador {
                 font-size: 1.18rem;
                 font-weight: bold;
             }
-            .titulo-seccions{
+            .titulo-seccions {
                 font-size: 1.1rem;
                 text-decoration: underline $pink_bertha;
             }
-            .detalles{
-                p{
+            .detalles {
+                p {
                     font-size:1rem;
                     margin-bottom: 0.5rem !important;
                     line-height: 1.25rem;
                 }
-                p:last-child{
-                    margin: 0;
-                }
-                .actividad-modalidad-idioma{
-                    span{
+                .actividad-modalidad-idioma {
+                    span {
                         margin-right: 1rem;
                         padding: 0 0.25rem;
                         border-radius: 0.25rem;
@@ -105,86 +103,367 @@
                         font-weight: bold;
                     }
                 }
-                .iconos-contacto{
-                    span{
+                .iconos-contacto {
+                    span {
                         margin-right: 1.5rem;
                     }
                 }
-                .estudio-border{
+                .estudio-border {
                     padding-top: 1.25rem;
                     padding-bottom: 1.25rem;
                     border-top: solid 1px $gray_bertha2;
 
                 }
-                .experiencia-estudio{
+                .experiencia-estudio {
                     padding-top: 1.25rem;
-                    padding-bottom: 1.25rem;
-                    border-bottom: solid 1px $gray_bertha2;
+                    border-bottom: none;
+
+                    &:first-child {
+                        padding-top: 0;
+                    }
+
+                    &:last-child {
+                        padding-bottom: 0;
+                        border-bottom: unset !important;
+                    }
                 }
-                .experiencia-estudio:first-child{
-                    padding-top: 0;
-                }
-                .experiencia-estudio:last-child{
-                    padding-bottom: 0;
-                    border-bottom: unset !important;
-                }
-                .flecha, .flecha:hover, .flecha:focus, .flecha:active{
+
+                .flecha {
                     cursor: pointer;
                 }
-                .evaluacion-psicologica{
-                    .constructos{
+                .evaluacion-psicologica {
+                    .constructos {
                         margin-bottom: 1.5rem;
                     }
-                    .constructos:last-child{
+                    .constructos:last-child {
                         margin-bottom: 0;
                     }
-                    .progress{
+                    .progress {
                         height: 9px !important;
                     }
-                    .progress-bar:hover{
+                    .progress-bar:hover {
                         background-color: #96004B;
                     }
                 }
             }
         }
     }
+
+    .ficha-entrevista-flotante {
+        position: fixed;
+        inset-inline: 1rem;
+        bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+        z-index: 1040;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.625rem;
+        min-height: 3rem;
+        border-radius: 0.75rem;
+        background: var(--cv-purple);
+        color: #fff;
+        font-weight: 700;
+        box-shadow: 0 4px 14px rgba(64, 16, 107, 0.25);
+
+        &:hover,
+        &:focus-visible {
+            background: #40106b;
+            color: #fff;
+        }
+    }
+
+    .curriculum-area.ficha-cv {
+        width: 100%;
+        max-width: 100rem;
+        margin-inline: auto !important;
+        row-gap: 1rem;
+        color: var(--cv-ink);
+
+        .ficha-cv-columna {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            min-width: 0;
+        }
+
+        .map {
+            padding: 1rem !important;
+            background: #fff;
+            border: 1px solid var(--cv-line);
+            border-radius: 0.875rem;
+            box-shadow: 0 2px 8px rgba(64, 24, 97, 0.06);
+
+            > .py-3 {
+                padding-block: 0 !important;
+            }
+
+            > .py-3 + .py-3 {
+                margin-top: 0.75rem;
+            }
+
+            .titulo-seccions {
+                padding-bottom: 0.5rem;
+                border-bottom: 1px solid var(--cv-line);
+                color: var(--cv-purple);
+                font-size: 1.125rem;
+                font-weight: 700;
+                line-height: 1.3;
+                text-decoration: none;
+            }
+
+            .detalles {
+                overflow-wrap: anywhere;
+
+                > .col-xl-10 {
+                    flex: 0 0 100%;
+                    max-width: 100%;
+                    padding-inline: 0;
+                }
+
+                p {
+                    margin-bottom: 0.35rem !important;
+                    line-height: 1.4;
+                }
+
+                .actividad-modalidad-idioma {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 0.375rem;
+
+                    > span {
+                        margin: 0;
+                        padding: 0.2rem 0.65rem;
+                        border-radius: 0.45rem;
+                        background-color: var(--cv-lavender);
+                        color: var(--cv-purple);
+                        font-size: 0.875rem;
+                        font-weight: 700;
+                    }
+                }
+
+                .experiencia-estudio + .experiencia-estudio {
+                    margin-top: 0.75rem;
+                    padding-top: 0.75rem;
+                    border-top: 1px solid var(--cv-line);
+                }
+            }
+
+            hr {
+                margin: 0.75rem 0;
+                border: 0;
+                border-top: 1px solid var(--cv-line);
+                opacity: 1;
+            }
+        }
+
+        .ficha-cv-perfil {
+            .retrato {
+                width: 8rem;
+                height: 8rem;
+                padding: 0.2rem;
+                border: 1px solid var(--cv-line);
+                object-fit: cover;
+            }
+
+            .nombre-trabajador {
+                color: var(--cv-ink);
+                font-size: clamp(1.25rem, 2vw, 1.6rem);
+                font-weight: 800;
+            }
+
+            .btn {
+                border-radius: 0.55rem;
+            }
+
+            .text-disponiblidad {
+                margin-top: 0.25rem;
+                color: #5b5165;
+                font-size: 0.875rem;
+            }
+        }
+
+        .ficha-cv-laboral > .ficha-cv-laboral {
+            margin-top: 0.75rem;
+            padding: 0.75rem 0 0 !important;
+            border: 0;
+            border-top: 1px solid var(--cv-line);
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        @include media-breakpoint-down(sm) {
+            .ficha-cv-columna {
+                padding-inline: 0;
+            }
+        }
+
+        .ficha-cv-laboral .ficha-laboral-fila {
+            display: grid;
+            grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr);
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 2.5rem;
+            padding-block: 0.5rem;
+            border-bottom: 1px solid var(--cv-line);
+
+            > span {
+                font-weight: 600;
+            }
+
+        }
+
+        .ficha-cv-laboral > .detalles:last-child .ficha-laboral-fila {
+            border-bottom: 0;
+        }
+    }
+
+    @include media-breakpoint-down(md) {
+        .curriculum-area.ficha-cv:has(+ .ficha-entrevista-flotante) {
+            padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important;
+        }
+
+        .curriculum-area.ficha-cv .ficha-cv-perfil {
+            padding: 0.75rem !important;
+
+            .ficha-perfil-resumen {
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr);
+                align-items: center;
+                gap: 0.625rem 0.75rem;
+                padding-block: 0 !important;
+            }
+
+            .retrato {
+                grid-column: 1;
+                width: clamp(3.75rem, 18vw, 5.5rem);
+                height: auto;
+                aspect-ratio: 1;
+                object-fit: cover;
+            }
+
+            .ficha-perfil-datos {
+                grid-column: 2;
+                min-width: 0;
+                text-align: start;
+            }
+
+            .nombre-trabajador {
+                padding-top: 0 !important;
+                font-size: 1.125rem;
+                line-height: 1.2;
+            }
+
+            .edad-trabajador {
+                margin-top: 0.15rem;
+                font-size: 0.875rem;
+            }
+
+            .ficha-perfil-disponibilidad {
+                padding-block: 0.25rem 0 !important;
+
+                > .col-12 {
+                    padding-inline: 0;
+                }
+            }
+
+            .ficha-perfil-estado {
+                display: inline-block;
+                padding: 0.1rem 0.35rem;
+                border-radius: 0.35rem;
+                background-color: color-mix(in srgb, currentColor 12%, white);
+                font-size: 0.8125rem;
+                font-weight: 700;
+                line-height: 1.25;
+            }
+
+            .text-disponiblidad {
+                font-size: 0.75rem;
+                line-height: 1.25;
+            }
+
+            .ficha-perfil-acciones {
+                grid-column: 1 / -1;
+                display: flex;
+                flex-wrap: nowrap;
+                gap: 0.5rem;
+
+                > .col-12 {
+                    flex: 1 1 0;
+                    width: auto;
+                    min-width: 0;
+                    padding: 0 !important;
+                }
+
+                .btn {
+                    width: 100%;
+                    min-height: 2.5rem;
+                    padding-inline: 0.375rem;
+                    font-size: 0.875rem;
+                }
+            }
+        }
+    }
 }
 
-.modal-compartir{
-    .img-verificacion{
+.ficha-postulante-modal {
+    @include media-breakpoint-up(md) {
+        --bs-modal-width: min(78rem, calc(100vw - 3rem));
+
+        .modal-content {
+            border-radius: 1rem;
+        }
+    }
+
+    .perfil-trabajador {
+        --ficha-padding-superior: 1rem;
+
+        .pink-label {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .curriculum-area.ficha-cv {
+            max-width: none;
+        }
+    }
+}
+
+.modal-compartir {
+    .img-verificacion {
         max-width: 100%;
         height: auto;
         align-self: flex-start;
     }
-    .tittle-area{
+    .tittle-area {
         font-size: 17.6px;
     }
-    p{
+    p {
         font-size: 16px;
     }
 
-    .copy-section{
+    .copy-section {
         margin-bottom: 1.5rem;
     }
-    .copy-section:last-child{
+    .copy-section:last-child {
         margin-bottom: 0;
     }
-    .copy-bar{
+    .copy-bar {
         font-size: 16px;
-        border: solid 1px rgba(0,0,0,.2);
+        border: solid 1px rgba(0, 0, 0, 0.2);
         border-radius: 0.625rem;
         padding: 0.5rem 1rem;
-        .side-hatch{
-            border-left: solid 1px rgba(0,0,0,.2);
+        .side-hatch {
+            border-left: solid 1px rgba(0, 0, 0, 0.2);
         }
-        @include media-breakpoint-down(md){
-            .side-hatch{
+        @include media-breakpoint-down(md) {
+            .side-hatch {
                 border-left: unset;
             }
 
         }
     }
-    .social-icons{
+    .social-icons {
         width: 40px;
         height: 40px;
         cursor: pointer;

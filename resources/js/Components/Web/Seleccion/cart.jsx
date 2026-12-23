@@ -3,8 +3,8 @@ import React from "react";
 export default function Cart({cart, removeCart, lang = 'es'}) {
 
     const textSelected = {
-        es: "Postulantes seleccionados:",
-        en: "Selected domestic workers:"
+        es: "Postulantes seleccionados",
+        en: "Selected domestic workers"
     };
 
     const textAlt = {
@@ -14,11 +14,11 @@ export default function Cart({cart, removeCart, lang = 'es'}) {
 
     return(
         <div className="row mx-2">
-            <div className="col-12 text-muted px-0">
+            <div className="col-12 cart-component">
                 <div className="row mx-0">
 
-                    <div className="text-start text-muted text-result col-12 col-md-4 d-flex align-items-center px-0 me-2 my-2">
-                        {textSelected[lang]}
+                    <div className="text-start text-result col-12 col-md-4 d-flex align-items-center px-0 me-2 my-2">
+                        {textSelected[lang] + ' (' + cart.length + '/2):'}
                     </div>
 
                     {cart.map((data, key) =>
