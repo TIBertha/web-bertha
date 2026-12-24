@@ -115,33 +115,33 @@ $backdrop-color: rgba(0, 0, 0, .75);
 
     .card-postulanteenvivo{
 
+        background-color: unset !important;
+        border: none !important;
+        box-shadow: unset !important;
+
         .card-name{
             color: $purple_bertha;
             font-weight: bold;
         }
 
-        -webkit-box-align: center;
-        display: -webkit-box;
-
-        border-radius: 1.5rem !important;
-        -moz-border-radius: 1.5rem !important;
-        -webkit-border-radius: 1.5rem !important;
-
         img{
-            border: none;
             border-top-right-radius: 0.8rem;
             border-top-left-radius: 0.8rem;
             -moz-border-radius-topleft: 0.8rem;
             -moz-border-radius-topright: 0.8rem;
             -webkit-border-top-left-radius: 0.8rem;
             -webkit-border-top-right-radius: 0.8rem;
+
+            padding: .25rem;
+            background-color: var(--bs-body-bg);
+            border: var(--bs-border-width) solid var(--bs-border-color);
         }
 
         .img-testimonial-trabajador{
-            width: 70px !important;
-            height: 70px !important;
+            width: 100px !important;
+            height: 100px !important;
             border-radius: 50% !important;
-            padding: .5rem;
+            padding: .25rem;
             max-width: 100%;
         }
     }

@@ -30,13 +30,13 @@ export default function FramePostulantesEnVivo({ url, country, lang = "es" }) {
     let numberSlides = 8;
 
     if (width <= 576) {
-        numberSlides = 2;
-    } else if (width <= 768) {
         numberSlides = 3;
-    } else if (width <= 992) {
+    } else if (width <= 768) {
         numberSlides = 4;
+    } else if (width <= 992) {
+        numberSlides = 5;
     } else if (width <= 1200) {
-        numberSlides = 6;
+        numberSlides = 7;
     }
 
     const settings = {
@@ -51,6 +51,7 @@ export default function FramePostulantesEnVivo({ url, country, lang = "es" }) {
         slidesToScroll: numberSlides,
         pauseOnHover: true,
         swipeToSlide: true,
+        lazyLoad: "ondemand",
     };
 
     useEffect(() => {
@@ -121,21 +122,12 @@ export default function FramePostulantesEnVivo({ url, country, lang = "es" }) {
                             {postulantes.map((postulante, index) => (
                                 <div className="slot" key={postulante.id ?? index}>
                                     <div className="card card-postulanteenvivo shadow-sm">
-                                        <div className="row mx-0">
-                                            <div className="col-12 col-md-auto px-0">
-                                                <img
-                                                    src={postulante.foto}
-                                                    className="card-img-top img-fluid img-testimonial-trabajador"
-                                                    loading={index < numberSlides ? "eager" : "lazy"}
-                                                    decoding="async"
-                                                    alt=""
-                                                />
-                                            </div>
-
-                                            <div className="col-12 col-md px-0 vertical-align text-purple card-name">
-                                                {postulante.nombres}
-                                            </div>
-                                        </div>
+                                        <img
+                                            src={postulante.foto}
+                                            className="card-img-top img-fluid img-testimonial-trabajador"
+                                            decoding="async"
+                                            alt=""
+                                        />
                                     </div>
                                 </div>
                             ))}

@@ -53,7 +53,7 @@ export default function ColumnaInformacionBasica({
             verVideoButton: 'Ver video',
             quitarButton: 'Quitar',
             entrevistarButton: 'Entrevistar',
-            sec1: 'Aspecto Laboral',
+            sec1: 'Aspecto laboral',
             actTitle: 'Actividades:',
             modTitle: 'Modalidades:',
             ca: dataseleccion.pais_postulando === 49 ? "De Planta" : 'Cama Adentro',

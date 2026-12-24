@@ -407,7 +407,7 @@
 
 .ficha-postulante-modal {
     @include media-breakpoint-up(md) {
-        --bs-modal-width: min(78rem, calc(100vw - 3rem));
+        --bs-modal-width: min(110rem, calc(100vw - 3rem));
 
         .modal-content {
             border-radius: 1rem;
