@@ -89,7 +89,7 @@ export default function FrameContadorIndex({num, nombrePais, country, lang = 'es
                 </div>
             </div>
 
-            <div className="wg-60 row mx-0 alterative-bg-gray">
+            <div className="wg-60 row mx-0 alterative-bg-gray px-3 px-lg-0">
 
                 <div className="col-12 col-lg-5 px-0 text-center">
                     <img src={imgHeart} alt="Bertha │ Por Horas"/>
