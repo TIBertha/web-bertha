@@ -40,7 +40,7 @@ export default function CuentaBancaria({url ,country, lang}) {
                         <h4 className="sub-titulo">{cuentaBancariaText[lang].subTitle}</h4>
                         <div className="detalles">
                             <p>{cuentaBancariaText[lang].bankName}</p>
-                            <p><CopyButtonCB bold={false} titulo={cuentaBancariaText[lang].owner} cuenta={'Sr. Jorge Armando Wankun Gutiérrez'} lang={lang}/></p>
+                            <p><CopyButtonCB bold={false} titulo={cuentaBancariaText[lang].owner} cuenta={'Sr. Jorge Armando Wankun Gutiérrez (Representante Legal)'} lang={lang} copy={false}/></p>
                             {/*<p><CopyButtonCB bold={false} titulo={cuentaBancariaText[lang].ruc} cuenta={'20507645675'} lang={lang}/></p>*/}
                             <p><CopyButtonCB bold={false} titulo={cuentaBancariaText[lang].account} cuenta={'19335226066083'} lang={lang}/></p>
                             <p><CopyButtonCB bold={false} titulo={cuentaBancariaText[lang].interbankAccount} cuenta={'00219313522606608316'} lang={lang}/></p>

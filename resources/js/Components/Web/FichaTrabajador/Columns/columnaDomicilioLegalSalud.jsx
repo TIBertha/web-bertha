@@ -180,7 +180,7 @@ export default function ColumnaDomicilioLegalSalud({
                         <div className="row mx-0 justify-content-end detalles mt-2">
                             <div className="col-12 col-xl-10 px-0 pb-3">
                                 <div className="row mx-0">
-                                    <div className="col-12 my-auto">
+                                    <div className="col-12 my-auto px-0">
                                         <p>{colText[lang].locationTitle + ' ' + domicilio.ubicacion}</p>
                                     </div>
                                 </div>
@@ -188,7 +188,7 @@ export default function ColumnaDomicilioLegalSalud({
 
                             <div className="col-12 col-xl-10 px-0 pb-3">
                                 <div className="row mx-0">
-                                    <div className="col-12 my-auto">
+                                    <div className="col-12 my-auto px-0">
                                 <span>
                                     {colText[lang].addresTitle}
                                     <div className="row mx-0">
@@ -206,10 +206,10 @@ export default function ColumnaDomicilioLegalSalud({
                             {domicilio.declaracionJurada && (
                                 <div className="col-12 col-xl-10 px-0">
                                     <div className="row mx-0">
-                                        <div className="col-10 my-auto">
+                                        <div className="col-10 my-auto px-0">
                                             <p>{colText[lang].djTitle}</p>
                                         </div>
-                                        <div className="col-2 my-auto">
+                                        <div className="col-2 my-auto px-0">
                                             <Tooltips
                                                 text={parse(
                                                     '<img class="icon-documento-identidad" src="' +
@@ -241,7 +241,7 @@ export default function ColumnaDomicilioLegalSalud({
                         <div className="row mx-0 justify-content-end detalles mt-2">
                             <div className="col-12 col-xl-10 px-0">
                                 <div className="row mx-0">
-                                    <div className="col-10 my-auto">
+                                    <div className="col-10 my-auto px-0">
                                         <p>
                                             {colText[lang].polTitle}
                                             <span className="d-inline-block">
@@ -305,7 +305,7 @@ export default function ColumnaDomicilioLegalSalud({
                     <div className="row mx-0 justify-content-end detalles mt-2">
                         <div className="col-12 col-xl-10 p-0">
                             <div className="row mx-0">
-                                <div className="col-10 my-auto">
+                                <div className="col-10 my-auto px-0">
                                     <p>{colText[lang].djSadTitle}</p>
                                 </div>
                                 <div className="col-2 my-auto">

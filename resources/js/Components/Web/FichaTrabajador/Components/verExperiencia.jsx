@@ -53,7 +53,7 @@ export default function VerExperiencia({
                 experiencia.actividades && (
                     <section className="col-12 px-0 experiencia-estudio">
                         <div className="row mx-0">
-                            <div className="col-12 col-lg-7 my-auto px-sm-3">
+                            <div className="col-12 col-lg-7 my-auto ps-0 pe-sm-3">
                                 <p>
                                     {expText[lang].t1 + ' ' + experiencia.empleador + ' '}
                                     {verificacion && verificacion.length > 0 ? (

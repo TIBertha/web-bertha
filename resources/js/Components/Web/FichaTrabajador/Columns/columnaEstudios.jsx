@@ -26,7 +26,7 @@ export default function ColumnaEstudios({url, privado, nivelEducativo, numEstudi
 
                     <div className={'col-12 col-xl-10 px-0'}>
                         <div className="row mx-0">
-                            <div className="col-12 my-auto">
+                            <div className="col-12 my-auto px-0">
                                 <p>{colText[lang].su1 + nivelEducativo}</p>
                             </div>
                         </div>

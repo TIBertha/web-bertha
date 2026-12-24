@@ -15,6 +15,7 @@ import ColumnaEstudios from "../Columns/columnaEstudios.jsx";
 
 export default function FichaRestringidaTrabajadorIndex({ url, token, isSeleccion = false, usuario, country, extension = false, cart = [], closeDrawer = () => {}, addCart = () => {}, removeCart = () => {}, lang = 'es'}) {
 
+    const [moverTarjetasADerecha, setMoverTarjetasADerecha] = useState(false);
     const [state, setState] = useState({
         dataseleccion: [],
         disponibilidad: "",
@@ -134,6 +135,23 @@ export default function FichaRestringidaTrabajadorIndex({ url, token, isSeleccio
         getData();
     }, [getData]);
 
+    useEffect(() => {
+        const ventanaCompacta = window.matchMedia(
+            "(min-width: 992px) and (max-height: 950px)"
+        );
+
+        const actualizarDistribucion = () => {
+            setMoverTarjetasADerecha(ventanaCompacta.matches);
+        };
+
+        actualizarDistribucion();
+        ventanaCompacta.addEventListener("change", actualizarDistribucion);
+
+        return () => {
+            ventanaCompacta.removeEventListener("change", actualizarDistribucion);
+        };
+    }, []);
+
     if (isLoading) return <LoadingScreen load={isLoading} height={'100vh'} />;
 
     const iconTelefono = "fas fa-phone-alt";
@@ -200,6 +218,15 @@ export default function FichaRestringidaTrabajadorIndex({ url, token, isSeleccio
         ? (lang === "en" ? "Remove" : "Quitar")
         : [accionEntrevista, nombreCorto].filter(Boolean).join(lang === "en" ? " " : " a ");
 
+    const saludYAntecedentes = (
+        <>
+            <ColumnaDomicilioLegalSalud {...domicilioProps} seccion="salud" />
+            {Number(country) === 54 && (
+                <ColumnaDomicilioLegalSalud {...domicilioProps} seccion="antecedentes" />
+            )}
+        </>
+    );
+
     return (
         <section className="perfil-trabajador">
 
@@ -223,13 +250,12 @@ export default function FichaRestringidaTrabajadorIndex({ url, token, isSeleccio
                     <ColumnaInformacionBasica {...informacionProps} seccion="perfil" />
                     <ColumnaInformacionBasica {...informacionProps} seccion="personal" />
                     <ColumnaDomicilioLegalSalud {...domicilioProps} seccion="contacto" />
-                    <ColumnaDomicilioLegalSalud {...domicilioProps} seccion="salud" />
-                    {Number(country) === 54 && (
-                        <ColumnaDomicilioLegalSalud {...domicilioProps} seccion="antecedentes" />
-                    )}
+                    {!moverTarjetasADerecha && saludYAntecedentes}
                 </div>
 
                 <div className="col-12 col-lg-8 ficha-cv-columna">
+                    {moverTarjetasADerecha && saludYAntecedentes}
+
                     <ColumnaInformacionBasica {...informacionProps} seccion="laboral">
                         <ColumnaDomicilioLegalSalud {...domicilioProps} seccion="laboral" />
                     </ColumnaInformacionBasica>

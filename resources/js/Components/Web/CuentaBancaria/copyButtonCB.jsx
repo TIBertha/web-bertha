@@ -11,7 +11,7 @@ const copyTextBtn = {
     }
 };
 
-export default function CopyButtonCB({titulo, cuenta, bold, lang = 'es'}) {
+export default function CopyButtonCB({titulo, cuenta, bold, lang = 'es', copy = true}) {
 
     const t = copyTextBtn[lang]; // ← textos multilanguage
 
@@ -34,9 +34,13 @@ export default function CopyButtonCB({titulo, cuenta, bold, lang = 'es'}) {
                 {': ' + cuenta}
             </span>
 
-            <span onClick={copyText} className="link-copiar-cuenta">
-                {textoBotonCopiar}
-            </span>
+            {copy === true &&
+                <span onClick={copyText} className="link-copiar-cuenta">
+                    {textoBotonCopiar}
+                </span>
+            }
+
+
         </>
     )
 }

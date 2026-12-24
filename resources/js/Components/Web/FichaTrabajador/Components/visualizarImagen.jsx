@@ -6,8 +6,8 @@ export default function VisualizarImagen({ url, imagen, lang = 'es'}) {
 
     return (
         <>
-            <a className="btn btn-lg button-verificación" onClick={() => setShow(true)} >
-                {lang == 'en' ? 'View attachment' : 'Ver verificación'}
+            <a className="btn btn-lg button-verificación my-1" onClick={() => setShow(true)} >
+                {lang === 'en' ? 'View attachment' : 'Ver verificación'}
                 <i className="fas fa-file-image ms-3"></i>
             </a>
 
