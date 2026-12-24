@@ -267,7 +267,7 @@ export default function ColumnaDomicilioLegalSalud({
                                     </span>
                                         </p>
                                     </div>
-                                    <div className="col-2 my-auto">
+                                    <div className="col-2 my-auto px-0">
                                         {legal.antecedetesPoliciales &&
                                             legal.antecedetesJudiciales &&
                                             legal.antecedetesPenales && (
@@ -308,7 +308,7 @@ export default function ColumnaDomicilioLegalSalud({
                                 <div className="col-10 my-auto px-0">
                                     <p>{colText[lang].djSadTitle}</p>
                                 </div>
-                                <div className="col-2 my-auto">
+                                <div className="col-2 my-auto px-0">
                                     <Tooltips
                                         text={parse(
                                             '<img class="icon-documento-identidad" src="' +
