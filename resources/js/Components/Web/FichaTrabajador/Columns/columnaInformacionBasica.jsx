@@ -60,7 +60,7 @@ export default function ColumnaInformacionBasica({
             cf: dataseleccion.pais_postulando === 49 ? "Entrada por Salida" : 'Cama Afuera',
             pd: 'Por Días',
             petTitle: 'Mascotas:',
-            petY: 'Si Acepta',
+            petY: 'Sí Acepta',
             petN: 'No Acepta',
             sec2: 'Información Básica',
             birthPlace: 'Nacimiento:',
