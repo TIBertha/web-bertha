@@ -406,14 +406,6 @@
 }
 
 .ficha-postulante-modal {
-    @include media-breakpoint-up(md) {
-        --bs-modal-width: min(110rem, calc(100vw - 3rem));
-
-        .modal-content {
-            border-radius: 1rem;
-        }
-    }
-
     .perfil-trabajador {
         --ficha-padding-superior: 1rem;
 
@@ -425,6 +417,42 @@
 
         .curriculum-area.ficha-cv {
             max-width: none;
+        }
+    }
+
+    @include media-breakpoint-up(md) {
+        --bs-modal-width: min(110rem, calc(100vw - 3rem));
+
+        .modal-content {
+            border-radius: 1rem;
+        }
+    }
+
+    @include media-breakpoint-down(md) {
+        .modal-body {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .perfil-trabajador {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            min-height: 0;
+
+            .pink-label {
+                position: relative;
+                flex: 0 0 auto;
+            }
+
+            .curriculum-area.ficha-cv {
+                flex: 1 1 0;
+                min-height: 0;
+                overflow-y: auto;
+                overscroll-behavior-y: none;
+            }
         }
     }
 }
